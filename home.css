@@ -1,0 +1,81 @@
+/* The profile and projects use the same track, aperture and caption baseline. */
+:root{scrollbar-gutter:auto;--edge:clamp(12px,1.65vw,42px);--seam:clamp(6px,.75vw,15px);--caption:clamp(26px,3.25vh,37px)}
+.paper{display:flex;align-items:center;padding:var(--edge)}
+.frame{width:min(100%,max(990px,calc((100svh - 2 * var(--edge) - 3 * var(--caption)) * 2.22)),2290px);margin:auto}
+.index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--seam);border:0}
+.entry,.imprint{display:block;min-width:0;min-height:0;padding:0;container-type:inline-size}
+.imprint{position:relative}
+.identity,.entry .cover{width:100%;aspect-ratio:4/3}
+.identity{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  padding:6cqw 6.3cqw;background:#eaeae7;transition:background .26s ease
+}
+h1{font-size:17.6cqw;line-height:.96;letter-spacing:-.066em;font-weight:515;margin:-.04em 0 0 -.045em}
+h1 span{display:block}
+.native{position:absolute;right:5.7cqw;top:30.2cqw;font-size:5.6cqw;line-height:1.1;letter-spacing:.12em}
+.areas{font-size:clamp(11px,5.45cqw,22px);line-height:1.18;letter-spacing:-.021em;text-wrap:balance;color:#373735}
+.entry+.entry{border:0}
+.present .entry+.entry{box-shadow:none}
+.label{width:100%;display:flex;align-items:baseline;justify-content:flex-start;padding:4px 0 0;height:var(--caption);gap:3.3cqw}
+.title{font-size:clamp(12px,4.7cqw,18px);font-weight:480;line-height:1.17;letter-spacing:-.026em}
+.number{display:block;transform:none;font-size:clamp(10.5px,3.98cqw,15px);line-height:1.1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.entry:focus-visible{outline-offset:2px}
+.cover{background:var(--light);isolation:isolate;transition:filter .42s ease}
+.cover .layer{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;opacity:0;transition:opacity .39s ease;pointer-events:none}
+.cover .layer.shown{opacity:1}
+.entry.playing .cover{filter:grayscale(0)}
+.entry:is(.playing,:focus-visible) .number{color:var(--ink)}
+@media(hover:hover){html:not(.locked) .entry:hover .title{text-decoration:underline;text-underline-offset:3px}}
+/* The About link spans the card. CV, email and pause remain independent targets. */
+.imprint .info{display:flex;align-items:baseline;margin:0;letter-spacing:-.026em;font-size:clamp(12px,4.7cqw,18px);line-height:1.17;font-weight:480}
+.info a{padding:0 0 6px}
+.info a+a{margin-left:2.8cqw}
+.profile-link::before{content:"";position:absolute;inset:0}
+.info a:not(.profile-link),#motion{position:relative}
+.info a:hover,.imprint:has(.profile-link:hover) .profile-link{text-decoration:underline;text-underline-offset:3px}
+.imprint:has(.profile-link:hover,.profile-link:focus-visible) .identity{background:#deded9}
+.profile-link:focus-visible{outline:none}
+.profile-link:focus-visible::before{outline:2px solid #35649b;outline-offset:2px}
+#motion{align-self:stretch;display:grid;place-content:start end;min-width:24px;padding:calc(.585em - 5px) 2px 0 0;margin-left:auto;color:#555550}
+#motion span{display:none}
+#motion i{display:block;width:8px;height:10px;border-inline:2px solid currentColor}
+#motion.stopped i{border:5px solid transparent;border-right:0;border-left:8px solid currentColor}
+#motion:hover{color:var(--ink)}
+@media(max-width:999px),(max-width:1200px) and (max-aspect-ratio:6/5){
+  .index{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:840px){
+  .index{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  :root{--edge:9px;--seam:6px;--caption:29px}
+  .paper{padding:calc(10px + env(safe-area-inset-top)) var(--edge) calc(16px + env(safe-area-inset-bottom));align-items:flex-start}
+  .frame{margin:0}
+  .index{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px var(--seam)}
+  .number{display:none}
+  .label{height:auto;min-height:var(--caption);gap:0;padding-top:5px}
+  .title,.imprint .info{font-size:clamp(11.5px,6.95cqw,16px);text-wrap:balance}
+  .info a{min-height:24px}
+  .info a+a{margin-left:7cqw}
+  .native{font-size:max(10px,5.6cqw)}
+  .areas{font-size:max(10.5px,5.9cqw)}
+}
+@media(prefers-reduced-motion:reduce){#motion,.cover .layer{display:none}}
+/* A long film can replace the lead photo on request. No dedicated screen. */
+.play-study{margin-top:.4rem;color:var(--ink);font-size:clamp(14px,1.05vw,16px);text-decoration:underline;text-underline-offset:4px;padding:7px 0}
+.study .movie{margin:0}
+
+/* Project films and their chapter stops */
+.movie{margin:0 auto clamp(28px,3.2vw,48px)}
+.movie video{width:min(100%,99.2svh);height:auto;margin:auto;aspect-ratio:8/5;display:block;background:#151614;object-fit:contain}
+.movie video:focus-visible{outline:2px solid #35649b;outline-offset:2px}
+.chapters{display:flex;gap:0 clamp(16px,2.2vw,42px);flex-wrap:wrap;padding:.7em 0;border-bottom:1px solid var(--rule)}
+.chapters button{display:flex;align-items:baseline;gap:.5em;font-size:clamp(13px,1.05vw,16px);min-height:32px;padding:5px 0}
+.chapters button span{font-variant-numeric:tabular-nums;color:var(--sub);font-size:.9em}
+.chapters button:hover,.chapters [aria-current],.movie figcaption a{text-decoration:underline;text-underline-offset:4px}
+.movie figcaption a{white-space:nowrap;color:var(--ink)}
+@media(max-width:740px){
+ .chapters{gap:0 16px}
+ .movie figcaption{padding-right:0}
+ .movie video{width:100%}
+}
